@@ -4,6 +4,7 @@
 set -e
 
 HOST_FILE="/app/host"
+rm -f "$HOST_FILE"
 FSB_ENV="/app/fsb.env"
 
 if [ ! -f "$FSB_ENV" ]; then
