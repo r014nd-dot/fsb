@@ -5,3 +5,6 @@ README.md
 LICENSE
 *.log
 fsb.env
+/fsb
+*.session
+host
