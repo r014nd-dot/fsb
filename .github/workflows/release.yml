@@ -28,6 +28,11 @@ jobs:
             echo "::error::version must contain only letters, digits, '.', '_' or '-'"
             exit 1
           fi
+          tag_sha=$(git ls-remote origin "refs/tags/$VERSION^{}" "refs/tags/$VERSION" | awk 'NR==1{print $1}')
+          if [ -n "$tag_sha" ] && [ "$tag_sha" != "$GITHUB_SHA" ]; then
+            echo "::error::tag $VERSION already exists on $tag_sha, not $GITHUB_SHA"
+            exit 1
+          fi
 
       - uses: actions/setup-go@v5
         with:
