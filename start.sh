@@ -6,6 +6,11 @@ set -e
 HOST_FILE="/app/host"
 FSB_ENV="/app/fsb.env"
 
+if [ ! -f "$FSB_ENV" ]; then
+    echo "ERROR: $FSB_ENV not found; mount it with -v \"\$PWD/fsb.env:/app/fsb.env\""
+    exit 1
+fi
+
 # Start cloudflared in background, capture its output
 cloudflared tunnel --no-autoupdate --url http://localhost:8082 > /tmp/cloudflared.log 2>&1 &
 CLOUDFLARED_PID=$!
@@ -30,8 +35,9 @@ fi
 
 # Read the tunnel URL and update HOST in fsb.env (replace existing line)
 export HOST=$(cat "$HOST_FILE")
-sed -i "/^HOST=/d" "$FSB_ENV"
-echo "HOST=$HOST" >> "$FSB_ENV"
+# Rewrite in place (no sed -i): a bind-mounted file can't be replaced via rename
+ENV_CONTENT=$(grep -v "^HOST=" "$FSB_ENV" || true)
+printf '%s\nHOST=%s\n' "$ENV_CONTENT" "$HOST" > "$FSB_ENV"
 
 # Start fsb
 exec ./fsb run
