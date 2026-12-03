@@ -24,6 +24,10 @@ The bot copies each file into `LOG_CHANNEL` and serves `GET /stream/<message id>
 
 `start.sh` opens a Cloudflare quick tunnel and writes its URL to `HOST` in `fsb.env` before starting `fsb`. `fsb.env`, the `fsb` binary, `*.session`, `host` and logs are git-ignored.
 
+### Prebuilt binaries
+
+Static binaries for Linux (amd64, arm64, armv7), Windows and macOS are on the [Releases](https://github.com/v1kt0r-ux/fsb/releases) page. Run `./fsb-<version>-<os>-<arch> run`. New releases are built by the manually triggered **Release** workflow (Actions → Release → Run workflow, enter a tag such as `v0.2.0`).
+
 ### Without Docker
 
 Requires Go 1.26+:
