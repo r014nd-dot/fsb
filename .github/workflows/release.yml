@@ -20,6 +20,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Validate version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if [[ ! "$VERSION" =~ ^[A-Za-z0-9._-]+$ ]]; then
+            echo "::error::version must contain only letters, digits, '.', '_' or '-'"
+            exit 1
+          fi
+
       - uses: actions/setup-go@v5
         with:
           go-version: stable
