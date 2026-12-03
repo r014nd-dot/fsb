@@ -3,6 +3,5 @@
 .dockerignore
 README.md
 LICENSE
-supervisord.conf
 *.log
 fsb.env
