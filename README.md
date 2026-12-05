@@ -28,15 +28,6 @@ The bot copies each file into `LOG_CHANNEL` and serves `GET /stream/<message id>
 
 Static binaries for Linux (amd64, arm64, armv7), Windows and macOS are on the [Releases](https://github.com/v1kt0r-ux/fsb/releases) page. Run `./fsb-<version>-<os>-<arch> run`. New releases are built by the manually triggered **Release** workflow (Actions → Release → Run workflow, enter a tag such as `v0.2.0`).
 
-### Without Docker
-
-Requires Go 1.26+:
-
-```sh
-go build -o fsb .
-./fsb run              # reads ./fsb.env; --config <file> and --port <n> override
-```
-
 ## Configuration
 
 Values come from `fsb.env`; environment variables of the same name override them.
