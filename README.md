@@ -58,8 +58,4 @@ Values come from `fsb.env`; environment variables of the same name override them
 | `STREAM_MAX_RETRIES` | `3` | Retries per failed chunk |
 | `DEV` | `false` | Debug logging |
 
-## Development
 
-```sh
-go test ./...
-```
